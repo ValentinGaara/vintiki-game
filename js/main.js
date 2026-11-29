@@ -1097,7 +1097,7 @@ function onLose(reason) {
   const free = freeBossCont();
   if (!endless && LEVELS[levelIdx].boss && game.phase === 'boss') { if (bossLoss.i !== levelIdx) bossLoss = { i: levelIdx, n: 0 }; bossLoss.n++; }
   const early = !endless && !rush && LEVELS[levelIdx].boss && LEVELS[levelIdx].ch <= 1 && game.phase === 'boss';   // Крыса, страж
-  const skipFree = (early && LEVELS[levelIdx].ch === 0) || NOADS;   // сборка без рекламы (CrazyGames Basic Launch): со второго поражения босса пропуск бесплатный — иначе застревают
+  const skipFree = (early && LEVELS[levelIdx].ch === 0 && PLATFORM !== 'pikabu') || NOADS;   // Пикабу: пропуск Крысы тоже за рекламу (пользователь 11-29)   // сборка без рекламы (CrazyGames Basic Launch): со второго поражения босса пропуск бесплатный — иначе застревают
   const skip = !endless && !rush && LEVELS[levelIdx].boss && bossLoss.i === levelIdx && bossLoss.n >= 2 && (skipFree || sdk.rewardedOk) ? (skipFree ? 'free' : 'ad') : null;
   // CrazyGames: «продолжить за рекламу» не при каждом проигрыше — не чаще раза в 3 минуты, без рекламы (Basic Launch, адблок) — не предлагаем
   let adCont = sdk.rewardedOk && !(PLATFORM !== 'yandex' && contUsed) && !early;
@@ -1134,7 +1134,8 @@ async function nextAfterWin() {
   // Фриплей: реклама раз в 4 пройденные двери (было 3, пользователь 11-27); счётчик сбрасывается, только когда реклама реально показалась
   if (endless) { if (++endless.adN >= 4 && await sdk.showFullscreen()) endless.adN = 0; endlessNext(); return; }
   if (levelIdx === LAST) { outroK = -1; outroNext(); return; }   // финал: три кадра, потом «Ты выбрался»
-  if (LEVELS[levelIdx].ch > 0) await sdk.showFullscreen();   // в первой главе сюжета рекламы нет (пользователь 11-07)
+  // в первой главе сюжета рекламы нет (пользователь 11-07); Пикабу — с выхода из 2-й двери (пользователь 11-29), интервал 120 с держит сама площадка
+  if (LEVELS[levelIdx].ch > 0 || (PLATFORM === 'pikabu' && levelIdx >= 1)) await sdk.showFullscreen();
   startLevel(Math.min(LAST, levelIdx + 1));
 }
 
@@ -1200,7 +1201,7 @@ ui.setHandler(async (act, arg, el) => {
     } break;
     case 'skipBoss': {   // со второго поражения: босс засчитан без звёзд и монет, дальше — следующий уровень
       el.disabled = true;
-      const free = LEVELS[levelIdx].ch === 0 || NOADS;   // Крыса — пропуск бесплатно; сборка без рекламы (CG Basic Launch) — тоже, кнопка там без значка рекламы
+      const free = (LEVELS[levelIdx].ch === 0 && PLATFORM !== 'pikabu') || NOADS;   // Крыса — пропуск бесплатно; сборка без рекламы (CG Basic Launch) — тоже, кнопка там без значка рекламы
       const ok = free || await sdk.showRewarded();
       el.disabled = false;
       if (!ok || !game) { ui.toast(t('adFail')); break; }
