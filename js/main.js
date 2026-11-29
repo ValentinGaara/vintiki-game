@@ -1134,8 +1134,7 @@ async function nextAfterWin() {
   // Фриплей: реклама раз в 4 пройденные двери (было 3, пользователь 11-27); счётчик сбрасывается, только когда реклама реально показалась
   if (endless) { if (++endless.adN >= 4 && await sdk.showFullscreen()) endless.adN = 0; endlessNext(); return; }
   if (levelIdx === LAST) { outroK = -1; outroNext(); return; }   // финал: три кадра, потом «Ты выбрался»
-  // в первой главе сюжета рекламы нет (пользователь 11-07); Пикабу — с выхода из 2-й двери (пользователь 11-29), интервал 120 с держит сама площадка
-  if (LEVELS[levelIdx].ch > 0 || (PLATFORM === 'pikabu' && levelIdx >= 1)) await sdk.showFullscreen();
+  if (LEVELS[levelIdx].ch > 0) await sdk.showFullscreen();   // в первой главе сюжета рекламы нет (пользователь 11-07; на Пикабу так же — 11-29)
   startLevel(Math.min(LAST, levelIdx + 1));
 }
 
