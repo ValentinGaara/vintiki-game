@@ -1,0 +1,81 @@
+{
+ "rest": {
+  "bootL": -3.7,
+  "fistL": 4.6,
+  "bootR": 3.7,
+  "fistR": -4.6
+ },
+ "pivot": {
+  "bootL": [
+   298,
+   612
+  ],
+  "shoulderL": [
+   241,
+   342
+  ],
+  "cuffL": [
+   148,
+   455
+  ],
+  "fistL": [
+   125,
+   603
+  ],
+  "bootR": [
+   502,
+   612
+  ],
+  "shoulderR": [
+   559,
+   342
+  ],
+  "cuffR": [
+   652,
+   455
+  ],
+  "fistR": [
+   666,
+   613
+  ]
+ },
+ "off": {
+  "fistL": [
+   -7,
+   -8
+  ],
+  "cuffL": [
+   3,
+   -12
+  ],
+  "bootL": [
+   -6,
+   -38
+  ],
+  "fistR": [
+   -3,
+   -24
+  ],
+  "cuffR": [
+   -3,
+   -12
+  ],
+  "bootR": [
+   6,
+   -38
+  ]
+ },
+ "order": [
+  "hips",
+  "bootL",
+  "bootR",
+  "chest",
+  "shoulderL",
+  "shoulderR",
+  "head",
+  "cuffL",
+  "cuffR",
+  "fistR",
+  "fistL"
+ ]
+}

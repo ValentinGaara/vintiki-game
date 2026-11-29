@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<script src="https://games.pikabu.ru/sdk/sdk.js"></script>
+<script>window.__PLATFORM='pikabu'</script>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1a1020">
+<title>Винтики: Побег из часовой башни</title>
+<link rel="preload" href="fonts/Exo2-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Nunito-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="js/game.js">
+<link rel="modulepreload" href="js/layouts.js">
+<link rel="modulepreload" href="js/levels.js">
+<link rel="modulepreload" href="js/render.js">
+<link rel="modulepreload" href="js/rig.js">
+<link rel="modulepreload" href="js/art.js">
+<link rel="modulepreload" href="js/gl.js">
+<link rel="modulepreload" href="js/icons.js">
+<link rel="modulepreload" href="js/i18n.js">
+<link rel="modulepreload" href="js/lang/en.js">
+<link rel="modulepreload" href="js/scenes.js">
+<link rel="modulepreload" href="js/audio.js">
+<link rel="modulepreload" href="js/music-score.js">
+<link rel="modulepreload" href="js/sdk.js">
+<link rel="modulepreload" href="js/params.js">
+<link rel="modulepreload" href="js/storage.js">
+<link rel="modulepreload" href="js/upgrades.js">
+<link rel="modulepreload" href="js/ui.js">
+<link rel="modulepreload" href="js/endless-n.js">
+<link rel="modulepreload" href="js/achievements.js">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div id="stage">
+<div id="frame">
+  <canvas id="cv"></canvas>
+  <div id="hud" class="hidden">
+    <button id="btnPause" class="icon-btn" aria-label="pause"></button>
+    <div id="hudTitle"></div>
+    <div id="chapStrip" class="hidden"></div>
+    <button id="devNext" class="hidden" aria-label="next">▶</button>
+    <button id="devKill" class="hidden" aria-label="one shot">💀</button>
+    <div id="hearts"></div>
+    <div id="hudCoins" class="coins"><b class="coin"></b><span>0</span></div>
+    <button id="btnShop" class="btn blue small" aria-label="workshop"></button>
+    <button id="btnHelp" class="icon-btn hidden" aria-label="help"><img src="img/ui/i_help.webp" alt=""></button>
+    <div id="progress"><div class="bar"><i></i></div><span></span></div>
+    <div id="ammo" class="hidden"></div>
+    <div id="abilities">
+      <button class="abil" data-ab="undo"><b></b><em></em></button>
+      <button class="abil" data-ab="magnet"><b></b><em></em></button>
+      <button class="abil" data-ab="xray"><b></b><em></em></button>
+    </div>
+    <div id="fightAbil">
+      <button class="fab hidden" data-fa="super"><b></b><em></em></button>
+      <button class="fab hidden" data-fa="shield"><b></b><em></em></button>
+    </div>
+    <div id="joy"><i></i><i></i><i></i><i></i><b></b></div>
+    <div id="tip"></div>
+    <canvas id="hand"></canvas>
+  </div>
+  <div id="screens"></div>
+  <div id="loading" class="screen show">
+    <div class="logo"><span class="l1"></span><span class="l2"></span></div>
+    <div class="loadbar"><i></i></div>
+  </div>
+  <div id="toast"></div>
+</div>
+</div>
+<div id="rotate"><b></b><span></span></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
